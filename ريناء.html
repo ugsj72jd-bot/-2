@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ريناء | الملف الشخصي التفاعلي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: #050505;
+            overflow-x: hidden;
+            color: white;
+            transition: background 0.6s ease, color 0.6s ease;
+            min-height: 100vh;
+        }
+
+        /* ===================== */
+        /* THEMES */
+        /* ===================== */
+        body.cinematic {
+            background: #050505;
+        }
+        body.future {
+            background: linear-gradient(135deg, #050505, #1b0033, #050505);
+        }
+        body.glass {
+            background: #090909;
+        }
+        body.royal {
+            background: linear-gradient(135deg, #120014, #280038, #050505);
+        }
+        body.ocean {
+            background: linear-gradient(135deg, #02141f, #001f38, #050505);
+        }
+        body.sunset {
+            background: linear-gradient(135deg, #2b0018, #4a0028, #050505);
+        }
+
+        /* ===================== */
+        /* PARTICLES CANVAS */
+        /* ===================== */
+        #particlesCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* ===================== */
+        /* BACKGROUND */
+        /* ===================== */
+        .bg {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: -10;
+        }
+        .grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 35px 35px;
+            animation: gridPulse 8s infinite ease-in-out;
+        }
+        @keyframes gridPulse {
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.28;
+            animation: float 10s infinite ease-in-out;
+        }
+        .glow1 {
+            width: 280px;
+            height: 280px;
+            background: #8b5cf6;
+            top: -80px;
+            right: -80px;
+        }
+        .glow2 {
+            width: 240px;
+            height: 240px;
+            background: #ff4ecd;
+            bottom: -80px;
+            left: -80px;
+            animation-delay: 2s;
+        }
+        .glow3 {
+            width: 220px;
+            height: 220px;
+            background: #00d4ff;
+            top: 45%;
+            left: 35%;
+            opacity: 0.15;
+            animation-delay: 4s;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px) scale(1);
+            }
+            25% {
+                transform: translateY(-35px) scale(1.1);
+            }
+            50% {
+                transform: translateY(-15px) scale(1.04);
+            }
+            75% {
+                transform: translateY(-45px) scale(1.12);
+            }
+        }
+
+        /* ===================== */
+        /* NAVIGATION DOTS */
+        /* ===================== */
+        .nav-dots {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1100;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .nav-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: 0.35s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        .nav-dot:hover,
+        .nav-dot.active {
+            background: #ff4ecd;
+            box-shadow: 0 0 18px #ff4ecd;
+            border-color: white;
+            transform: scale(1.3);
+        }
+        .nav-dot::after {
+            content: attr(data-label);
+            position: absolute;
+            left: 28px;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+        .nav-dot:hover::after {
+            opacity: 1;
+            left: 34px;
+        }
+
+        /* ===================== */
+        /* HERO */
+        /* ===================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 22px 70px;
+            text-align: center;
+            position: relative;
+        }
+        .hero-box {
+            width: 100%;
+            max-width: 460px;
+            padding: 42px 28px;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(255, 78, 205, 0.18);
+            animation: fadeUp 1s ease;
+            transition: 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 78, 205, 0.08), transparent, rgba(139, 92, 246, 0.08), transparent);
+            animation: rotateGlow 12s linear infinite;
+            z-index: -1;
+        }
+        @keyframes rotateGlow {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 18px;
+            background: linear-gradient(90deg, #ff4ecd, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s infinite;
+            background-size: 200% auto;
+        }
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% center;
+            }
+            50% {
+                background-position: 200% center;
+            }
+        }
+        .hero .typing-text {
+            font-size: 17px;
+            line-height: 2.1;
+            color: #ddd;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero .typing-text .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 24px;
+            background: #ff4ecd;
+            margin-right: 6px;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+        .quote {
+            margin-top: 18px;
+            font-size: 15px;
+            line-height: 2;
+            color: #ffb8eb;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeUp 1.2s 0.6s forwards;
+        }
+        .start-btn {
+            margin-top: 32px;
+            padding: 17px 40px;
+            border: none;
+            border-radius: 100px;
+            background: linear-gradient(90deg, #8b5cf6, #ff4ecd);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 35px rgba(255, 78, 205, 0.5);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .start-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 55px rgba(255, 78, 205, 0.75);
+        }
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+        .start-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+        .start-btn:hover::after {
+            transform: translateX(100%);
+        }
+
+        /* ===================== */
+        /* SECTIONS */
+        /* ===================== */
+        .sections {
+            padding: 20px 18px 120px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .card {
+            height: 230px;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: 0.45s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: #111;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(255, 78, 205, 0.3);
+        }
+        .card:active {
+            transform: scale(0.96);
+            transition: 0.15s;
+        }
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.45);
+            transition: 0.6s;
+        }
+        .card:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.6);
+        }
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.1));
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        .card-content h2 {
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        .card-content p {
+            font-size: 13px;
+            line-height: 1.9;
+            color: #ddd;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+        }
+        .border-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 32px;
+            padding: 2px;
+            background: linear-gradient(45deg, #8b5cf6, #ff4ecd, #00d4ff, #8b5cf6);
+            background-size: 300% 300%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: borderMove 5s linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes borderMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ===================== */
+        /* FAMILY */
+        /* ===================== */
+        .family {
+            padding: 0 18px 120px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .family-box {
+            padding: 40px 28px;
+            border-radius: 38px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            text-align: center;
+            transition: 0.5s;
+            animation: fadeUp 1s ease;
+        }
+        .family-box:hover {
+            box-shadow: 0 0 45px rgba(255, 78, 205, 0.2);
+        }
+        .family-box h2 {
+            font-size: 38px;
+            margin-bottom: 22px;
+            color: #ff4ecd;
+            text-shadow: 0 0 30px rgba(255, 78, 205, 0.4);
+        }
+        .family-box p {
+            font-size: 16px;
+            line-height: 2.5;
+            color: #e7e7e7;
+        }
+
+        /* ===================== */
+        /* POPUPS */
+        /* ===================== */
+        .popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.45s;
+            z-index: 999;
+        }
+        .popup.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .popup-box {
+            width: 100%;
+            max-width: 460px;
+            max-height: 85vh;
+            overflow: auto;
+            border-radius: 38px;
+            background: rgba(10, 10, 10, 0.97);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: popupShow 0.45s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+        .popup-cover {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 38px 38px 0 0;
+        }
+        .popup-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+            transition: 0.5s;
+        }
+        .popup-box:hover .popup-cover img {
+            transform: scale(1.04);
+        }
+        .popup-body {
+            padding: 30px 24px 24px;
+        }
+        .popup h2 {
+            font-size: 38px;
+            margin-bottom: 26px;
+            text-align: center;
+            background: linear-gradient(90deg, #ff4ecd, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .info-box {
+            padding: 20px;
+            border-radius: 26px;
+            margin-bottom: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            animation: fadeUp 0.8s ease;
+            transition: 0.35s;
+        }
+        .info-box:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 78, 205, 0.3);
+            box-shadow: 0 0 25px rgba(255, 78, 205, 0.1);
+        }
+        .info-box span {
+            font-size: 13px;
+            color: #aaa;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .info-box h3 {
+            font-size: 18px;
+            line-height: 1.9;
+            font-weight: 700;
+        }
+        .close-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 54px;
+            height: 54px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #ff4ecd);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 0 30px rgba(255, 78, 205, 0.5);
+            transition: 0.35s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 0 45px rgba(255, 78, 205, 0.8);
+        }
+
+        /* ===================== */
+        /* SETTINGS */
+        /* ===================== */
+        .settings-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 24px;
+            width: 74px;
+            height: 74px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #ff4ecd);
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            z-index: 1200;
+            box-shadow: 0 0 35px rgba(255, 78, 205, 0.55);
+            transition: 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulseBtn 2.5s infinite;
+        }
+        @keyframes pulseBtn {
+            0%,
+            100% {
+                box-shadow: 0 0 35px rgba(255, 78, 205, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 65px rgba(255, 78, 205, 0.85);
+            }
+        }
+        .settings-btn:hover {
+            transform: rotate(30deg) scale(1.08);
+        }
+        .settings-btn:active {
+            transform: scale(0.9);
+        }
+        .settings {
+            position: fixed;
+            top: 20px;
+            right: -340px;
+            width: 310px;
+            height: calc(100vh - 40px);
+            border-radius: 38px 0 0 38px;
+            background: rgba(10, 10, 10, 0.96);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1500;
+            padding: 32px 24px;
+            transition: 0.5s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            overflow: auto;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+        }
+        .settings.active {
+            right: 0;
+        }
+        .settings h2 {
+            font-size: 36px;
+            margin-top: 50px;
+            margin-bottom: 32px;
+            color: #ff4ecd;
+            text-align: center;
+        }
+        .setting-item {
+            margin-bottom: 28px;
+        }
+        .setting-item h3 {
+            margin-bottom: 14px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ddd;
+        }
+        .setting-item select {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            background: #181818;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            cursor: pointer;
+            transition: 0.35s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        .setting-item select:hover {
+            border-color: #ff4ecd;
+            box-shadow: 0 0 20px rgba(255, 78, 205, 0.2);
+        }
+        .setting-item select option {
+            background: #181818;
+            color: white;
+        }
+
+        /* ===================== */
+        /* EFFECTS */
+        /* ===================== */
+        body.neon .hero-box,
+        body.neon .family-box,
+        body.neon .popup-box {
+            box-shadow: 0 0 40px rgba(255, 78, 205, 0.25);
+        }
+        body.soft .hero-box,
+        body.soft .family-box,
+        body.soft .popup-box {
+            backdrop-filter: blur(35px);
+            border-radius: 45px;
+        }
+        body.clean .grid {
+            opacity: 0.15;
+        }
+        body.clean .glow {
+            opacity: 0.1;
+        }
+
+        /* ===================== */
+        /* SCROLLBAR */
+        /* ===================== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 78, 205, 0.4);
+            border-radius: 10px;
+        }
+
+        /* ===================== */
+        /* ANIMATIONS */
+        /* ===================== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes popupShow {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ===================== */
+        /* RESPONSIVE */
+        /* ===================== */
+        @media (max-width: 600px) {
+            .sections {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 10px 12px 100px;
+            }
+            .card {
+                height: 200px;
+                border-radius: 26px;
+            }
+            .border-glow {
+                border-radius: 26px;
+            }
+            .hero h1 {
+                font-size: 42px;
+            }
+            .hero-box {
+                padding: 30px 18px;
+                border-radius: 32px;
+            }
+            .nav-dots {
+                left: 8px;
+                gap: 12px;
+            }
+            .nav-dot {
+                width: 10px;
+                height: 10px;
+            }
+            .settings-btn {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 16px;
+                font-size: 26px;
+            }
+            .close-btn {
+                width: 44px;
+                height: 44px;
+                font-size: 20px;
+                top: 14px;
+                left: 14px;
+            }
+            .settings {
+                width: 280px;
+                right: -300px;
+            }
+        }
+    </style>
+</head>
+<body class="cinematic neon">
+
+    <!-- جسيمات متحركة -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- خلفية -->
+    <div class="bg">
+        <div class="grid"></div>
+        <div class="glow glow1"></div>
+        <div class="glow glow2"></div>
+        <div class="glow glow3"></div>
+    </div>
+
+    <!-- نقاط التنقل -->
+    <nav class="nav-dots" id="navDots">
+        <div class="nav-dot active" data-label="الرئيسية" onclick="scrollToSection('hero')"></div>
+        <div class="nav-dot" data-label="الأقسام" onclick="scrollToSection('sections')"></div>
+        <div class="nav-dot" data-label="العائلة" onclick="scrollToSection('family')"></div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="hero">
+        <div class="hero-box">
+            <h1>ريناء ✨</h1>
+            <div class="typing-text" id="typingText"></div>
+            <div class="quote">"كل حلم عظيم يبدأ بإيمان داخلي لا يراه أحد"</div>
+            <button class="start-btn" onclick="scrollToSection('sections')">✨ ابدأ الاستكشاف</button>
+        </div>
+    </section>
+
+    <!-- الأقسام -->
+    <section class="sections" id="sections">
+        <!-- الشخصية -->
+        <div class="card" onclick="openPopup('about')">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200" alt="خلفية فنية بنفسجية" loading="lazy">
+            <div class="border-glow"></div>
+            <div class="card-overlay">
+                <div class="card-content">
+                    <h2>👑 شخصيتي</h2>
+                    <p>تعرف على ريناء وشخصيتها وطابعها الخاص.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الطموح -->
+        <div class="card" onclick="openPopup('dream')">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200" alt="معدات طبية" loading="lazy">
+            <div class="border-glow"></div>
+            <div class="card-overlay">
+                <div class="card-content">
+                    <h2>🩺 طموحي</h2>
+                    <p>أهداف المستقبل والطريق الذي تسعى إليه.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- السفر -->
+        <div class="card" onclick="openPopup('travel')">
+            <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1200" alt="منظر سفر" loading="lazy">
+            <div class="border-glow"></div>
+            <div class="card-overlay">
+                <div class="card-content">
+                    <h2>✈️ السفر</h2>
+                    <p>الدول والأماكن التي تحبها ريناء.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- المفضلات -->
+        <div class="card" onclick="openPopup('food')">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200" alt="أطباق طعام" loading="lazy">
+            <div class="border-glow"></div>
+            <div class="card-overlay">
+                <div class="card-content">
+                    <h2>🍕 المفضلات</h2>
+                    <p>الأكلات والمشروبات المفضلة لديها.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الفراغ -->
+        <div class="card" onclick="openPopup('free')">
+            <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?q=80&w=1200" alt="مكان هادئ ومريح" loading="lazy">
+            <div class="border-glow"></div>
+            <div class="card-overlay">
+                <div class="card-content">
+                    <h2>🍃 أوقات الفراغ</h2>
+                    <p>الأوقات الهادئة والهوايات المفضلة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAMILY -->
+    <section class="family" id="family">
+        <div class="family-box">
+            <h2>💖 رسالة لعائلتي</h2>
+            <p>
+                إلى عائلتي الجميلة...
+                <br><br>
+                شكراً لأنكم دائماً مصدر القوة والدعم والأمان، وسيظل نجاحي الحقيقي هو فخركم بي دائماً، وجودكم في حياتي أعظم نعمة.
+                <br><br>
+                ✨ أنتم الحكاية الأجمل في قلبي.
+            </p>
+        </div>
+    </section>
+
+    <!-- POPUPS -->
+    <!-- شخصية -->
+    <div class="popup" id="about">
+        <button class="close-btn" onclick="closePopup('about')" aria-label="إغلاق">✕</button>
+        <div class="popup-box">
+            <div class="popup-cover">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200" alt="خلفية فنية بنفسجية" loading="lazy">
+            </div>
+            <div class="popup-body">
+                <h2>👑 شخصيتي</h2>
+                <div class="info-box">
+                    <span>الاسم الكامل</span>
+                    <h3>ريناء محمد ناصر الكرظمي</h3>
+                </div>
+                <div class="info-box">
+                    <span>الاسم المفضل</span>
+                    <h3>✨ رينوو</h3>
+                </div>
+                <div class="info-box">
+                    <span>العمر</span>
+                    <h3>18 عاماً</h3>
+                </div>
+                <div class="info-box">
+                    <span>المحافظة</span>
+                    <h3>حجة</h3>
+                </div>
+                <div class="info-box">
+                    <span>الألوان المفضلة</span>
+                    <h3>الأسود · البنفسجي · الوردي</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الطموح -->
+    <div class="popup" id="dream">
+        <button class="close-btn" onclick="closePopup('dream')" aria-label="إغلاق">✕</button>
+        <div class="popup-box">
+            <div class="popup-cover">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200" alt="معدات طبية" loading="lazy">
+            </div>
+            <div class="popup-body">
+                <h2>🩺 طموحي</h2>
+                <div class="info-box">
+                    <span>الهدف المستقبلي</span>
+                    <h3>أن أصبح طبيبة متخصصة في التخدير والأشعة وأسعى دائماً لتطوير نفسي وتحقيق حلمي.</h3>
+                </div>
+                <div class="info-box">
+                    <span>الرسالة</span>
+                    <h3>أؤمن أن الطب رسالة إنسانية عظيمة وصناعة أمل وحياة جديدة للناس.</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- السفر -->
+    <div class="popup" id="travel">
+        <button class="close-btn" onclick="closePopup('travel')" aria-label="إغلاق">✕</button>
+        <div class="popup-box">
+            <div class="popup-cover">
+                <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1200" alt="منظر سفر" loading="lazy">
+            </div>
+            <div class="popup-body">
+                <h2>✈️ السفر</h2>
+                <div class="info-box">
+                    <span>الدولة المفضلة</span>
+                    <h3>🇹🇷 تركيا</h3>
+                </div>
+                <div class="info-box">
+                    <span>سبب الإعجاب</span>
+                    <h3>أحب أجواء تركيا وثقافتها الجميلة وطبيعتها المميزة، كما أحب لغتهم وطابعهم المختلف والهادئ.</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- المفضلات -->
+    <div class="popup" id="food">
+        <button class="close-btn" onclick="closePopup('food')" aria-label="إغلاق">✕</button>
+        <div class="popup-box">
+            <div class="popup-cover">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200" alt="أطباق طعام" loading="lazy">
+            </div>
+            <div class="popup-body">
+                <h2>🍕 المفضلات</h2>
+                <div class="info-box">
+                    <span>الأكلات</span>
+                    <h3>
+                        السلطة اليونانية الفاخرة 🥗<br>
+                        البيتزا 🍕<br>
+                        مكرونة البشاميل 🍝
+                    </h3>
+                </div>
+                <div class="info-box">
+                    <span>المشروبات</span>
+                    <h3>
+                        القهوة الباردة ☕<br>
+                        المشروبات الغازية 🥤
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفراغ -->
+    <div class="popup" id="free">
+        <button class="close-btn" onclick="closePopup('free')" aria-label="إغلاق">✕</button>
+        <div class="popup-box">
+            <div class="popup-cover">
+                <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?q=80&w=1200" alt="مكان هادئ ومريح" loading="lazy">
+            </div>
+            <div class="popup-body">
+                <h2>🍃 أوقات الفراغ</h2>
+                <div class="info-box">
+                    <span>الهدوء والاسترخاء</span>
+                    <h3>أحب الأوقات الهادئة والنوم والاسترخاء، وأعتبر الراحة فرصة جميلة لاستعادة الطاقة وتجديد النشاط.</h3>
+                </div>
+                <div class="info-box">
+                    <span>الأشياء المفضلة</span>
+                    <h3>أحب الهدوء والتأمل وقضاء وقت مريح بعيداً عن الضوضاء.</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <button class="settings-btn" onclick="toggleSettings()" aria-label="الإعدادات">⚙</button>
+    <div class="settings" id="settings">
+        <button class="close-btn" onclick="toggleSettings()" aria-label="إغلاق الإعدادات">✕</button>
+        <h2>⚙️ الإعدادات</h2>
+        <div class="setting-item">
+            <h3>🎨 أنماط الموقع</h3>
+            <select onchange="changeTheme(this.value)" id="themeSelect">
+                <option value="cinematic">🎬 سينمائي</option>
+                <option value="future">🚀 مستقبلي</option>
+                <option value="glass">💎 زجاجي</option>
+                <option value="royal">👑 ملكي</option>
+                <option value="ocean">🌊 محيطي</option>
+                <option value="sunset">🌅 غروب</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <h3>✨ المؤثرات</h3>
+            <select onchange="changeEffect(this.value)" id="effectSelect">
+                <option value="neon">💡 نيون</option>
+                <option value="soft">🌸 ناعمة</option>
+                <option value="clean">🍃 هادئة</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <h3>🌐 اللغة</h3>
+            <select onchange="changeLang(this.value)" id="langSelect">
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="tr">🇹🇷 Türkçe</option>
+            </select>
+        </div>
+        <div class="setting-item" style="text-align:center; margin-top:20px;">
+            <button onclick="resetSettings()" style="padding:12px 24px; border-radius:20px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.05); color:white; cursor:pointer; font-size:14px; transition:0.3s;">🔄 استعادة الإعدادات الافتراضية</button>
+        </div>
+    </div>
+
+    <script>
+        // =====================
+        // PARTICLES
+        // =====================
+        const canvas = document.getElementById('particlesCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.speedY = (Math.random() - 0.5) * 0.6;
+                this.opacity = Math.random() * 0.5 + 0.15;
+                this.color = ['#ff4ecd', '#8b5cf6', '#00d4ff', '#ffffff'][Math.floor(Math.random() * 4)];
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function initParticles(count = 80) {
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            // رسم خطوط بين الجسيمات القريبة
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = 'rgba(255,255,255,' + (0.04 * (1 - dist / 100)) + ')';
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            animationId = requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // =====================
+        // TYPING EFFECT
+        // =====================
+        const typingElement = document.getElementById('typingText');
+        const phrases = [
+            'مرحباً بك في عالم ريناء، مساحة رقمية أنيقة تعكس شخصيتها وطموحاتها وأحلامها المستقبلية بأسلوب فاخر وعصري.',
+            'اكتشف جوانب جديدة من شخصيتها الملهمة.',
+            'رحلة مليئة بالألوان والطموح والأحلام الكبيرة.'
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 60;
+        let deleteSpeed = 30;
+        let pauseEnd = 2500;
+
+        function typeEffect() {
+            const currentPhrase = phrases[phraseIndex];
+            if (!isDeleting) {
+                typingElement.innerHTML = currentPhrase.substring(0, charIndex) +
+                    '<span class="cursor"></span>';
+                charIndex++;
+                if (charIndex > currentPhrase.length) {
+                    isDeleting = true;
+                    setTimeout(typeEffect, pauseEnd);
+                    return;
+                }
+                setTimeout(typeEffect, typeSpeed);
+            } else {
+                typingElement.innerHTML = currentPhrase.substring(0, charIndex) +
+                    '<span class="cursor"></span>';
+                charIndex--;
+                if (charIndex < 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    setTimeout(typeEffect, 400);
+                    return;
+                }
+                setTimeout(typeEffect, deleteSpeed);
+            }
+        }
+        typeEffect();
+
+        // =====================
+        // SCROLL FUNCTIONS
+        // =====================
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // =====================
+        // POPUP FUNCTIONS
+        // =====================
+        function openPopup(id) {
+            const popup = document.getElementById(id);
+            if (popup) {
+                popup.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closePopup(id) {
+            const popup = document.getElementById(id);
+            if (popup) {
+                popup.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // إغلاق النافذة عند النقر خارجها
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('popup') && e.target.classList.contains('active')) {
+                e.target.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // إغلاق النافذة عند الضغط على Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.popup.active').forEach(p => {
+                    p.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+                if (document.getElementById('settings').classList.contains('active')) {
+                    document.getElementById('settings').classList.remove('active');
+                }
+            }
+        });
+
+        // =====================
+        // SETTINGS FUNCTIONS
+        // =====================
+        function toggleSettings() {
+            const settings = document.getElementById('settings');
+            settings.classList.toggle('active');
+            if (settings.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function changeTheme(theme) {
+            document.body.classList.remove('cinematic', 'future', 'glass', 'royal', 'ocean', 'sunset');
+            document.body.classList.add(theme);
+            localStorage.setItem('renaa-theme', theme);
+        }
+
+        function changeEffect(effect) {
+            document.body.classList.remove('neon', 'soft', 'clean');
+            document.body.classList.add(effect);
+            localStorage.setItem('renaa-effect', effect);
+        }
+
+        function changeLang(lang) {
+            localStorage.setItem('renaa-lang', lang);
+            const messages = {
+                'ar': '🇸🇦 تم تفعيل اللغة العربية',
+                'en': '🇬🇧 English language activated',
+                'tr': '🇹🇷 Türkçe dili etkinleştirildi'
+            };
+            showToast(messages[lang] || messages['ar']);
+            // تحديث القوائم المنسدلة
+            document.getElementById('langSelect').value = lang;
+        }
+
+        function resetSettings() {
+            changeTheme('cinematic');
+            changeEffect('neon');
+            document.getElementById('themeSelect').value = 'cinematic';
+            document.getElementById('effectSelect').value = 'neon';
+            document.getElementById('langSelect').value = 'ar';
+            localStorage.removeItem('renaa-theme');
+            localStorage.removeItem('renaa-effect');
+            localStorage.removeItem('renaa-lang');
+            showToast('✅ تم استعادة الإعدادات الافتراضية');
+        }
+
+        // =====================
+        // TOAST NOTIFICATION
+        // =====================
+        function showToast(message) {
+            const existing = document.querySelector('.toast-msg');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = 'toast-msg';
+            toast.textContent = message;
+            toast.style.cssText = `
+            position: fixed;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            z-index: 9999;
+            border: 1px solid rgba(255,78,205,0.5);
+            box-shadow: 0 0 25px rgba(255,78,205,0.3);
+            animation: fadeUp 0.5s ease, fadeOut 0.5s 2.5s forwards;
+            white-space: nowrap;
+          `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3200);
+        }
+
+        // إضافة أنيميشن fadeOut
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+          @keyframes fadeOut {
+            to { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+          }
+        `;
+        document.head.appendChild(styleSheet);
+
+        // =====================
+        // LOAD SETTINGS
+        // =====================
+        function loadSettings() {
+            const savedTheme = localStorage.getItem('renaa-theme');
+            const savedEffect = localStorage.getItem('renaa-effect');
+            const savedLang = localStorage.getItem('renaa-lang');
+            if (savedTheme) {
+                document.body.classList.remove('cinematic', 'future', 'glass', 'royal', 'ocean', 'sunset');
+                document.body.classList.add(savedTheme);
+                document.getElementById('themeSelect').value = savedTheme;
+            }
+            if (savedEffect) {
+                document.body.classList.remove('neon', 'soft', 'clean');
+                document.body.classList.add(savedEffect);
+                document.getElementById('effectSelect').value = savedEffect;
+            }
+            if (savedLang) {
+                document.getElementById('langSelect').value = savedLang;
+            }
+        }
+        loadSettings();
+
+        // =====================
+        // ACTIVE NAV DOT
+        // =====================
+        function updateActiveNavDot() {
+            const sections = ['hero', 'sections', 'family'];
+            const dots = document.querySelectorAll('.nav-dot');
+            let currentSection = 'hero';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                        currentSection = id;
+                    }
+                }
+            });
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (sections[index] === currentSection) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', updateActiveNavDot);
+        updateActiveNavDot();
+    </script>
+</body>
+</html>
